@@ -1,0 +1,139 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+/* Base styles */
+body {
+  background-color: black;
+  margin: 0;
+  overflow: hidden;
+  font-family: 'VT323', monospace;
+  color: #cceeff;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Terminal container */
+#terminal-container {
+  position: relative;
+  width: 90%;
+  max-width: 1000px;
+  height: 90%;
+  background-color: black;
+  padding: 20px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  filter: brightness(1.2) contrast(1.2);
+}
+
+/* Terminal text */
+#terminal {
+  font-family: 'VT323', monospace;
+  font-size: 30px;
+  line-height: 0.9;
+  letter-spacing: 0.5px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  text-shadow: 0 0 2px #99ffff, 0 0 6px #66cccc, 0 0 12px #66cccc;
+  animation: flicker 2s infinite;
+}
+
+/* CRT scanlines */
+#terminal-container::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(204, 238, 255, 0.05),
+    rgba(0, 255, 255, 0.05) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* CRT curvature vignette */
+#terminal-container::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0) 60%, rgba(0,0,0,0.5) 100%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Stylized dirt/grime overlay */
+.crt-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background:
+    url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080"><path d="M0,200 C400,100 800,300 1200,150 1600,0 1920,200 1920,200" stroke="white" stroke-width="80" fill="none" opacity="0.08" stroke-linecap="round" stroke-linejoin="round"/><path d="M0,600 C400,500 800,700 1200,550 1600,400 1920,600 1920,600" stroke="white" stroke-width="80" fill="none" opacity="0.08" stroke-linecap="round" stroke-linejoin="round"/><path d="M0,1000 C400,900 800,1100 1200,950 1600,800 1920,1000 1920,1000" stroke="white" stroke-width="80" fill="none" opacity="0.08" stroke-linecap="round" stroke-linejoin="round"/></svg>') no-repeat center center,
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.05) 0, rgba(255,255,255,0.05) 2px, transparent 2px, transparent 4px),
+    repeating-linear-gradient(-45deg, rgba(255,255,255,0.05) 0, rgba(255,255,255,0.05) 2px, transparent 2px, transparent 4px),
+    radial-gradient(circle, rgba(255,255,255,0.04) 20%, transparent 80%);
+  background-size: cover, auto, auto, auto;
+  background-blend-mode: overlay;
+  opacity: 0.4;
+  pointer-events: none;
+  z-index: 9999;
+  animation: grimeShift 5s infinite alternate ease-in-out;
+}
+
+/* Flicker animation */
+@keyframes flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    opacity: 1;
+  }
+  20%, 24%, 55% {
+    opacity: 0.9;
+  }
+}
+
+/* Inline blinking cursor */
+#cursor {
+  display: inline-block;
+  width: 10px;
+  height: 18px;
+  background-color: #cceeff;
+  animation: blink 1s step-start infinite;
+  text-shadow: 0 0 2px #99ffff, 0 0 6px #66cccc, 0 0 12px #66cccc;
+  box-shadow: 0 0 2px #99ffff, 0 0 6px #66cccc, 0 0 12px #66cccc;
+}
+
+/* Adjust terminal container to relative for cursor positioning */
+#terminal-container {
+  position: relative;
+  width: 90%;
+  max-width: 1000px;
+  height: 90%;
+  background-color: black;
+  padding: 20px;
+  box-sizing: border-box;
+  overflow: hidden;
+  filter: brightness(1.2) contrast(1.2);
+}
+/* Grime overlay subtle movement */
+@keyframes grimeShift {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(2px, -2px);
+  }
+}
+
+/* Blinking cursor */
+.cursor {
+  display: inline-block;
+  width: 10px;
+  background-color: #cceeff;
+  animation: blink 1s step-start infinite;
+  text-shadow: 0 0 2px #99ffff, 0 0 6px #66cccc, 0 0 12px #66cccc;
+  box-shadow: 0 0 2px #99ffff, 0 0 6px #66cccc, 0 0 12px #66cccc;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
