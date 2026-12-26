@@ -9,12 +9,12 @@ An endless, TRON-inspired animation of UNIX terminal commands. It looks like an 
 ## Features
 
 - Starts with Flynn's commands from the original TRON movie
-- Infinite loop of random UNIX commands with simulated output
+- Continues with TRON-themed UNIX commands with simulated output, quotes from The Matrix, and a reboot, in an infinite loop
 - Neon blue/green TRON aesthetic
 - CRT effects: scanlines, glow, flicker, curvature vignette
 - Stylized dirt and grime overlay for a retro feel
 - Blinking cursor and smooth typing animation
-- Runs entirely in the browser, no dependencies
+- Runs entirely in the browser, without libraries. The VT323 font comes from Google Fonts; without internet the browser uses another monospace font.
 
 ---
 
@@ -37,7 +37,6 @@ Open `index.html` in any modern web browser.
 - `index.html` - Main HTML file
 - `style.css` - Styling with CRT and TRON effects
 - `script.js` - Animation logic
-- `PLAN.md` - Project design plan
 - `CODING.md` - Technical details
 
 ---

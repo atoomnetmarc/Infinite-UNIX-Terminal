@@ -7,8 +7,8 @@
 This project is an animation of a UNIX terminal, inspired by classic sci-fi movies. It uses vanilla JavaScript, CSS, and HTML. The animation repeats these phases:
 
 1. Flynn's commands from the movie
-2. Random UNIX commands
-3. Hidden quotes
+2. TRON-themed UNIX commands
+3. Quotes from The Matrix
 4. A reboot countdown
 
 ---
@@ -16,11 +16,11 @@ This project is an animation of a UNIX terminal, inspired by classic sci-fi movi
 ## Animation Logic (`script.js`)
 
 - **Flynn's Commands**: The ordered script `flynnScript` contains the commands and their outputs. The first phase shows them in order.
-- **Random UNIX Commands**: After Flynn's commands, the animation shows a predefined list (`randomScript`) of typical UNIX commands with realistic outputs, in order.
-- **Hidden Quotes**: After one full cycle of random commands, iconic sci-fi quotes appear.
-- **Reboot Countdown**: After the hidden quotes, a simulated system reboot counts down. Then the animation starts again.
-- **Typing Effect**: Characters appear one by one with variable, human-like delays, including pauses after punctuation and random hesitations.
-- **Scrolling**: The terminal scrolls automatically to keep the latest output visible.
+- **Random UNIX Commands**: After Flynn's commands, the animation shows a predefined list (`fantasyFlynnCommands`) of TRON-themed UNIX commands with fantasy outputs. The order is fixed.
+- **Matrix Quotes**: After one full cycle of these commands, the screen clears and the quotes in `matrixLines` appear.
+- **Reboot Countdown**: After the quotes, a simulated system reboot counts down. Then the animation starts again.
+- **Typing Effect**: Commands appear character by character with variable, human-like delays, including pauses after spaces and punctuation and random hesitations. Output appears faster, at an almost constant speed.
+- **Scrolling**: The terminal scrolls to the bottom after each line.
 - **Debug Mode**: Pressing the Spacebar toggles fast-forward typing for testing or demonstration.
 - **Animation Loop**: The async function `loop()` runs the phases forever.
 
@@ -41,24 +41,24 @@ This project is an animation of a UNIX terminal, inspired by classic sci-fi movi
 
 ## Cursor
 
-- A `<span class="cursor"></span>` that toggles every 500ms forms a blinking block cursor.
+- A `<span id="cursor"></span>` that toggles every 500ms forms a blinking block cursor. The script adds it again after each typed character.
 - CSS `@keyframes blink` animates the cursor's opacity.
 
 ---
 
 ## Customization Tips
 
-- **Add More Commands**: Extend the `randomCommands` array in `script.js`.
+- **Add More Commands**: Extend the `fantasyFlynnCommands` array in `script.js`.
 - **Change Colors**: Modify the `color` and `text-shadow` in `style.css`.
-- **Adjust Typing Speed**: Change the delay range in the `typeLine()` function.
+- **Adjust Typing Speed**: Change the delays in `calculateTypingDelay()` (commands) and `typeOutputLine()` (output).
 - **Modify CRT Effects**: Change the scanline spacing, glow intensity, or grime overlay in the CSS.
-- **Limit Scrollback**: Adjust the line count in `scrollTerminal()`.
+- **Limit Scrollback**: `terminalBuffer` has no line limit. `clearTerminal()` empties it, before the quotes and after the reboot countdown.
 
 ---
 
 ## Dependencies
 
-None. This project runs entirely in the browser.
+No libraries. This project runs entirely in the browser. `style.css` loads the VT323 font from Google Fonts.
 
 ---
 

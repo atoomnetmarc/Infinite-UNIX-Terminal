@@ -3,7 +3,7 @@
  *
  * Phases:
  * 1. Flynn commands with specific outputs
- * 2. Random UNIX commands with outputs
+ * 2. TRON-themed UNIX commands with outputs, in a fixed order
  * 3. Matrix quotes
  * 4. Reboot countdown, then restart
  *
@@ -179,10 +179,10 @@ const fantasyFlynnCommands = [
   },
 ];
 
-// Flynn commands array (ordered)
+// UNIX phase commands array (ordered)
 const randomCommands = fantasyFlynnCommands.map((e) => e.command);
 
-// Flynn command outputs map
+// UNIX phase outputs map
 const randomOutputs = {};
 fantasyFlynnCommands.forEach((e) => {
   randomOutputs[e.command] = e.output;
@@ -304,7 +304,7 @@ async function handleFlynnPhase() {
   }
 }
 
-// UNIX phase: run random commands
+// UNIX phase: run the TRON-themed commands in order
 async function handleUnixPhase() {
   const cmd = randomCommands[randomIndex];
   const outputs = randomOutputs[cmd] || [];
